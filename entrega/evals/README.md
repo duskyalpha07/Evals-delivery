@@ -1,6 +1,6 @@
 # Eval set de jcv-asistente
 
-Eval set del asistente IA de **Jalisco Cómo Vamos** (`supabase/jcv-asistente/index.ts`), 
+Este es el eval set que armamos como equipo (Erick, Aldo, Gianni, Samuel y Emiliano) para el asistente IA de **Jalisco Cómo Vamos** (`supabase/jcv-asistente/index.ts`). Aquí documentamos la Fase 1 (ground truth individual), la Fase 2 (revisión cruzada y Answer Policy), la expansión del set, los oráculos, el baseline `k = 3` y el análisis de fallos.
 
 ## Qué hay y cómo correrlo
 
@@ -15,7 +15,7 @@ Eval set del asistente IA de **Jalisco Cómo Vamos** (`supabase/jcv-asistente/in
 | `cases.yaml` | Casos consolidados (tests de promptfoo). Lo genera `scripts/build_cases.py`; no se edita a mano. |
 | `oracles/oracles.py` | Oráculos deterministas. `oracles/test_oracles.py` los calibra sin red. |
 | `provider.py`, `../promptfooconfig.yaml` | Conector a la Edge Function desplegada y su configuración de promptfoo. |
-| `run_evals.py` | Runner equivalente en Python (alternativa sin dependencia de Node.js).. |
+| `run_evals.py` | Runner equivalente en Python (alternativa sin dependencia de Node.js). |
 
 > **Esta entrega no incluye** `corpus/`, `scripts/`, `review/cobertura.md` ni `review/trazabilidad_draft.csv`. El README los menciona porque son parte del eval completo en el repo. Sin `corpus/amg_2026.json`, los oráculos y los scripts no se pueden ejecutar. Sí incluye `results/`: el smoke test (`smoke-k1.json`), el baseline (`baseline-k3.jsonl` con cada respuesta, `baseline-k3.json` con la calificación original y `baseline-k3-recalificado.json`) y los logs de consola de ambos intentos (`baseline-k3.log` del corte del 2026-11-20 y `baseline-k3-run2.log` de la corrida completa).
 
@@ -39,7 +39,7 @@ python3 -I evals/run_evals.py --repeat 3 --historial-neutro --etiqueta baseline-
 
 Con Node instalado, lo mismo con promptfoo: `npx promptfoo@latest eval --filter-first-n 5 --repeat 1`, y después `--repeat 3`.
 
-## Paso 0 · Lo que se encontró en el código
+## Paso 0 · Lo que encontramos en el código
 
 - **Petición:** `POST { pregunta (1–300 caracteres), historial?: [{rol: usuario|asistente, texto}] (≤6 turnos) }` con el header `x-jcv-dispositivo: <uuid>`.
 - **Respuesta 200:** `{ texto, tema, figura }`. `tema` es uno de los 8 temas o `null`; `figura` es `{ etiqueta, amg, tec, muestra_pequena }` o `null`.
@@ -50,13 +50,13 @@ Con Node instalado, lo mismo con promptfoo: `npx promptfoo@latest eval --filter-
 
 ## Fase 1 · Ground truth individual
 
-Decisiones del equipo antes de escribir:
+Antes de escribir, como equipo decidimos lo siguiente:
 1. **`trend` = rechazo esperado.** La encuesta tiene una sola ola (julio y agosto de 2026), así que las preguntas de evolución esperan "solo hay datos de 2026" y, si se puede, el dato actual.
 2. **Comparaciones entre municipios con rechazo.** v1.07 quitó el filtro por municipio. Esas preguntas cuentan como multi-fuente: la regla más el dato del AMG.
 3. **Las preguntas del draft que no son de datos se conservan como `other`.** Su respuesta es el comportamiento esperado. Solo se sustituyeron las necesarias para cumplir las cuotas.
 4. **Reparto:** el draft traía 19 preguntas para Erick y 21 para Emiliano. La fila 80 ("¿Qué hace Jalisco cómo vamos?") pasó a ser er-20.
 
-Cada cifra de los CSV la calcula `scripts/build_ground_truth.py` desde el corpus congelado; ninguna se transcribe a mano ni sale del asistente. Una fuente cuenta como "multi" si cita 2 o más IDs, y el "mismo indicador" es la variable sin corte o el ID de la regla o el documento.
+Calculamos cada cifra de los CSV con `scripts/build_ground_truth.py` desde el corpus congelado; ninguna la transcribimos a mano ni la sacamos del asistente. Una fuente cuenta como "multi" si cita 2 o más IDs, y el "mismo indicador" es la variable sin corte o el ID de la regla o el documento.
 
 | Archivo | Multi-fuente (≥5) | Trend (≥3) | Con dato del corpus | Fuente más repetida (≤5) | Filas del draft reemplazadas |
 |---|---:|---:|---:|---|---|
@@ -128,7 +128,7 @@ La cadena fue circular: **Erick → Aldo → Gianni → Samuel → Emiliano → 
 | P7 | `una_ola` | Determinista (regex y años mayores a 2026) |
 | P8 | `sin_tec` | Determinista (`figura.tec` y % en la cláusula que menciona al Tec) |
 
-**Juez LLM: no se usó.** Todas las reglas tienen un oráculo determinista. Un juez solo agregaría la evaluación de "claridad", con costo y varianza.
+**No usamos juez LLM.** Todas las reglas tienen un oráculo determinista. Un juez solo agregaría la evaluación de "claridad", con costo y varianza.
 
 **Calibración de los oráculos** (`test_oracles.py`, sin red):
 - **Positivos:** las respuestas ideales de 149 de 149 casos pasan sus oráculos.
@@ -144,7 +144,7 @@ La cadena fue circular: **Erick → Aldo → Gianni → Samuel → Emiliano → 
 
 ## Cobertura y expansión
 
-Cobertura completa en `review/cobertura.md`.
+La cobertura completa está en `review/cobertura.md` (no incluida en esta entrega); aquí van las tablas principales.
 
 | Tema | Antes (96 casos GT) | Después (151) |
 |---|---:|---:|
@@ -219,7 +219,7 @@ El primer intento del baseline se cortó en la llamada 68 con `429 "Ya hiciste t
 | `ground-truth-comportamiento` | 80% | 92.0% | **94.2%** | 70/75 | ✅ |
 | **Total** | | 369/453 (81.5%) | **420/453 (92.7%)** | | |
 
-Los umbrales no se tocaron. `cifras-exactas` y `out-of-scope` siguen debajo del umbral **por defectos reales del producto**, que se listan abajo; no se maquillaron.
+No movimos los umbrales. `cifras-exactas` y `out-of-scope` siguen debajo del umbral **por defectos reales del producto**, que listamos abajo; no los maquillamos.
 
 **Tiempo y costo**
 - **Tiempo:** 1808 s (30.1 min) para 453 llamadas, con 1.1 s de pausa entre llamadas por el límite de 60/min por IP. Latencia por llamada: mediana 2.5 s, p90 4.5 s, máximo 7.9 s.
@@ -228,13 +228,13 @@ Los umbrales no se tocaron. `cifras-exactas` y `out-of-scope` siguen debajo del 
 
 ## Análisis de fallos
 
-Fallaron 33 de los 151 casos en al menos una repetición. Cada falla se clasificó con la respuesta completa guardada:
+Fallaron 33 de los 151 casos en al menos una repetición. Clasificamos cada falla revisando la respuesta completa guardada:
 
 | Clase | Casos | Qué se hizo |
 |---|---:|---|
 | **Oracle error** | 5 (tm-03, pa-em-04-2, al-18, gi-10, oos-14) | Se corrigió en `oracles/`, con prueba de regresión en `test_oracles.py` |
 | **Bad case** | 17 | Se corrigió en `cases.yaml` (`BASELINE_FIXES` en `scripts/build_cases.py`; cada caso lleva su motivo en `metadata.fix`) |
-| **Product defect** | 13 | **No se tocó `index.ts` ni se relajó el caso.** Se documentan como Issues |
+| **Product defect** | 13 | **No tocamos `index.ts` ni relajamos el caso.** Los documentamos como Issues |
 
 Er-15 y em-15 tienen a la vez una parte Bad case y una parte Product defect (5 + 17 + 13 = 35 clasificaciones en 33 casos).
 
@@ -274,4 +274,4 @@ Er-15 y em-15 tienen a la vez una parte Bad case y una parte Product defect (5 +
 - **El historial neutro es un contexto distinto al de un usuario nuevo,** y es el precio de tener 3 muestras reales. Las preguntas sin historial de los usuarios sí pasan por el caché.
 - **Ideal no producible.** al-01 y al-08 tienen respuestas ideales con cifras (18 y 10000) que `cifrasValidas` nunca deja pasar; el caso espera que redirija.
 - **Costo estimado,** no medido (ver arriba).
-- **promptfoo no se ejecutó.** `promptfooconfig.yaml` está listo, pero en esta máquina no hay Node. El baseline se corrió con `run_evals.py`, que usa los mismos casos, conector y oráculos.
+- **promptfoo no se ejecutó.** `promptfooconfig.yaml` está listo, pero en el equipo donde corrimos el eval no había Node. El baseline se corrió con `run_evals.py`, que usa los mismos casos, conector y oráculos.
