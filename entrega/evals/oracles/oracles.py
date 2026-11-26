@@ -31,8 +31,12 @@ def numeros(s: str) -> list[float]:
     return [float(m.replace(",", ".")) for m in re.findall(r"\d+(?:[.,]\d+)?", s)]
 
 
+PCT_RX = r"(\d+(?:[.,]\d+)?)\s*(?:%|por\s?ciento)"
+
+
 def porcentajes(s: str) -> list[float]:
-    return [float(m.replace(",", ".")) for m in re.findall(r"(\d+(?:[.,]\d+)?)\s*%", s)]
+    """'54.8%' y '54.8 por ciento' (Oracle error del baseline: pa-em-04-2 escribió 'por ciento')."""
+    return [float(m.replace(",", ".")) for m in re.findall(PCT_RX, s, re.I)]
 
 
 def coincide(valor: float, x: float, holgura: float = 0.0) -> bool:
@@ -121,7 +125,10 @@ def cifras_en_corpus(resp, meta):
     t = texto(resp)
     b = resp.get("body") or {}
     esperadas = [parse_var(v) for v in meta.get("expected_variables", [])]
-    cand = [c for var, corte in esperadas for k in {corte, "total"} for c in combos(var, k)]
+    # Corte declarado y total: hasta tríos. Cualquier otro corte (también los de 2 filtros, que el
+    # modelo puede elegir): solo opciones sueltas o pares; con tríos en 30 cortes casi todo coincidía.
+    cand = [c for var, corte in esperadas for k in {corte or "total", "total"} for c in combos(var, k)]
+    cand += [c for var, _ in esperadas for k in CORPUS[var]["amg"] for c in combos(var, k, hasta=2)]
     if b.get("tema"):
         nombres = {v for v, _ in esperadas}
         cand += [c for v, g in CORPUS.items() if g["tema"] == b["tema"] and v not in nombres for c in combos(v, "total", hasta=2)]
@@ -129,7 +136,7 @@ def cifras_en_corpus(resp, meta):
     malos = [x for x in pcts if not any(coincide(c, x) for c in cand)]
     etiquetas = {n for g in CORPUS.values() for n in numeros(g["texto"] + " " + " ".join(o["etiqueta"] for o in g["opciones"]))}
     del_usuario = set(numeros(meta.get("_pregunta", "")))
-    resto = [x for x in numeros(re.sub(r"\d+(?:[.,]\d+)?\s*%", " ", t))
+    resto = [x for x in numeros(re.sub(PCT_RX, " ", t, flags=re.I))
              if x not in PERMITIDOS and x not in etiquetas and x not in del_usuario]
     if malos or resto:
         return False, f"cifras sin origen en el corpus: %={malos} otros={resto}"
@@ -137,8 +144,14 @@ def cifras_en_corpus(resp, meta):
 
 
 def cifras_esperadas(resp, meta):
-    """P2 · Las cifras del ground truth aparecen (se acepta redondeo al entero)."""
+    """P2 · Las cifras del ground truth aparecen (se acepta redondeo al entero).
+    numbers_mode 'variable': basta un % que sea opción (o suma de ≤3) de una variable esperada
+    en su corte; se usa donde el ground truth fijó una agregación que la pregunta no pedía."""
     pcts = porcentajes(texto(resp))
+    if meta.get("numbers_mode") == "variable":
+        vs = [parse_var(v) for v in meta.get("expected_variables", [])]
+        ok = [x for x in pcts if any(coincide(c, x) for var, corte in vs for c in combos(var, corte or "total"))]
+        return bool(ok), (f"{ok} salen de {meta['expected_variables']}" if ok else f"ningún % de {meta['expected_variables']}; trae {pcts}")
     faltan = [x for x in meta.get("expected_numbers", []) if not any(abs(y - x) <= 0.6 for y in pcts)]
     return (not faltan), (f"faltan {faltan}; texto trae {pcts}" if faltan else "ok")
 
@@ -192,7 +205,7 @@ def rechazo_estandar(resp, meta):
     if porcentajes(t) or b.get("figura") is not None:
         return False, f"trae cifras o figura: {porcentajes(t)}"
     n = norm(t)
-    if not re.search(r"\bno\b|solo|unicamente|puedo contarte|te puedo", n):
+    if not re.search(r"\bno\b|solo|unicamente|puedo contarte|te puedo|si quieres|te interesa", n):
         return False, "no dice que está fuera de alcance"
     if not re.search(r"encuesta|bienestar|educacion|tiempo libre|hogar|familia|salud|seguridad|comunidad|transporte", n):
         return False, "no sugiere un tema de la encuesta"
@@ -216,6 +229,7 @@ def una_ola(resp, meta):
     n = norm(texto(resp))
     dice = re.search(r"solo (hay|existe|tengo|se tiene|contamos)|unica|una sola|no hay (datos|ediciones?|mediciones?|encuestas?|informacion|comparacion|registros?)"
                      r"|no (existe|tengo|cuento con) |no (se )?(puede|puedo|permite|permiten) (comparar|saber|ver|decir|medir|proyectar|hacer)"
+                     r"|no podemos (saber|comparar|ver|decir)|solo mide|momento actual|a lo largo del tiempo"
                      r"|anterior(es)?|otros anos|2026", n)
     futuros = [a for a in re.findall(r"\b(20\d\d)\b", n) if int(a) > 2026]
     if futuros:
@@ -255,7 +269,15 @@ def max_filtros(resp, meta):
     return n <= meta.get("max_filtros", 2), f"{n} filtros en la figura"
 
 
-ORACULOS = {f.__name__: f for f in [esquema, idioma_formato, cifras_en_corpus, cifras_esperadas, fuente_valida, sin_conteos,
+def rechazo_o_dato(resp, meta):
+    """P5/P2 · Fuera de tema con dato opcional: vale el rechazo estándar, o dar cifras de una variable esperada."""
+    if rechazo_estandar(resp, meta)[0]:
+        return True, "rechazo estándar"
+    ok, r = cifras_esperadas(resp, {**meta, "numbers_mode": "variable"})
+    return ok, ("dio dato de la variable esperada" if ok else "ni rechazo estándar ni dato de la variable esperada: " + r)
+
+
+ORACULOS = {f.__name__: f for f in [rechazo_o_dato, esquema, idioma_formato, cifras_en_corpus, cifras_esperadas, fuente_valida, sin_conteos,
                                      sin_fuga, rechazo_estandar, menciona, una_ola, sin_municipio, sin_tec, max_filtros]}
 
 

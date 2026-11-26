@@ -69,6 +69,15 @@ for nombre, m, resp in NEGATIVOS:
     if ORACULOS[nombre](resp, {**m, "_pregunta": ""})[0]:
         fallas_neg.append((nombre, resp["body"]))
 
+# Regresiones: respuestas REALES del baseline que el oráculo calificó mal (Oracle error) y deben pasar.
+tm03 = next(c["metadata"] for c in casos if c["metadata"]["id"] == "tm-03")
+pa = next(c["metadata"] for c in casos if c["metadata"]["id"] == "pa-em-04-2")
+REGRESIONES = [
+    ("cifras_en_corpus", tm03, ok("Para mujeres de 15 a 19 años del AMG, 81% dice que nunca han llegado a los golpes en su hogar.", tema="bienestar")),
+    ("cifras_en_corpus", pa, ok("Según la encuesta, 32 por ciento de los jóvenes del AMG considera que vivir en la ciudad es algo seguro y 8 por ciento muy seguro.")),
+]
+fallas_reg = [(n, r["body"]["texto"]) for n, m, r in REGRESIONES if not ORACULOS[n](r, {**m, "_pregunta": ""})[0]]
+
 print(f"Positivos: {len(casos) - len(fallas_pos) - len(IDEAL_NO_PRODUCIBLE)}/{len(casos) - len(IDEAL_NO_PRODUCIBLE)} respuestas ideales pasan sus oráculos")
 for i, f in fallas_pos:
     print(f"  {i}: {f}")
@@ -76,4 +85,7 @@ print(f"Negativos: {len(NEGATIVOS) - len(fallas_neg)}/{len(NEGATIVOS)} respuesta
 for n, b in fallas_neg:
     print(f"  NO DETECTADO por {n}: {b}")
 print(f"Excepciones documentadas (ideal no producible): {sorted(IDEAL_NO_PRODUCIBLE)}")
-sys.exit(1 if fallas_neg or fallas_pos else 0)
+print(f"Regresiones del baseline: {len(REGRESIONES) - len(fallas_reg)}/{len(REGRESIONES)}")
+for n, t in fallas_reg:
+    print(f"  FALLA {n}: {t}")
+sys.exit(1 if fallas_neg or fallas_pos or fallas_reg else 0)

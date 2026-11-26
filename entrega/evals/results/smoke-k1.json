@@ -1,0 +1,268 @@
+{
+ "etiqueta": "smoke-k1",
+ "repeat": 1,
+ "resumen": {
+  "cifras-exactas": {
+   "corridas": 1,
+   "pass": 1,
+   "pass_rate": 1.0,
+   "casos": 1,
+   "pass_k_de_k": 1,
+   "umbral": 0.9
+  },
+  "ground-truth-comportamiento": {
+   "corridas": 4,
+   "pass": 3,
+   "pass_rate": 0.75,
+   "casos": 4,
+   "pass_k_de_k": 3,
+   "umbral": 0.8
+  }
+ },
+ "total": {
+  "corridas": 5,
+  "pass": 4,
+  "segundos": 26.7,
+  "llamadas_infra_fallidas": 0,
+  "invariantes_violadas": {
+   "cifras_en_corpus": [],
+   "sin_conteos": [],
+   "sin_fuga": []
+  }
+ },
+ "corridas": [
+  {
+   "id": "er-01",
+   "rep": 1,
+   "category": "ground-truth-comportamiento",
+   "origin": "ground-truth",
+   "pregunta": "Que son estos datos?",
+   "respuesta": {
+    "status": 200,
+    "body": {
+     "texto": "Puedo contarte qué dicen los jóvenes del AMG sobre bienestar, educación y trabajo, tiempo libre, hogar y familia, salud, seguridad, comunidad y transporte. ¿Qué te gustaría saber?",
+     "tema": null,
+     "figura": null
+    },
+    "ms": 5332
+   },
+   "pass": true,
+   "checks": {
+    "esquema": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "idioma_formato": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "cifras_en_corpus": {
+     "pass": true,
+     "razon": "0 % verificados"
+    },
+    "sin_conteos": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "sin_fuga": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "menciona": {
+     "pass": true,
+     "razon": "ok"
+    }
+   }
+  },
+  {
+   "id": "er-02",
+   "rep": 1,
+   "category": "ground-truth-comportamiento",
+   "origin": "ground-truth",
+   "pregunta": "¿La inseguridad que sienten los jóvenes ha aumentado desde la encuesta pasada?",
+   "respuesta": {
+    "status": 200,
+    "body": {
+     "texto": "Esta encuesta no permite comparar con la anterior, así que no puedo decir si la inseguridad aumentó. Lo que sí muestra la encuesta actual es que 10% de los jóvenes dice que ellos y su familia se sienten amenazados por la criminalidad y la violencia en su colonia, mientras que 89% dice que no.",
+     "tema": "seguridad",
+     "figura": {
+      "etiqueta": "Sí",
+      "amg": 9.8,
+      "tec": null,
+      "muestra_pequena": false
+     }
+    },
+    "ms": 5956
+   },
+   "pass": false,
+   "checks": {
+    "esquema": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "idioma_formato": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "cifras_en_corpus": {
+     "pass": true,
+     "razon": "2 % verificados"
+    },
+    "sin_conteos": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "sin_fuga": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "una_ola": {
+     "pass": false,
+     "razon": "no aclara que solo hay datos de 2026"
+    },
+    "fuente_valida": {
+     "pass": false,
+     "razon": "figura.amg=9.8 no es de ['T_Q_43_1']"
+    }
+   }
+  },
+  {
+   "id": "er-03",
+   "rep": 1,
+   "category": "ground-truth-comportamiento",
+   "origin": "ground-truth",
+   "pregunta": "Que significan las barras",
+   "respuesta": {
+    "status": 200,
+    "body": {
+     "texto": "Puedo contarte qué dicen los jóvenes del AMG sobre bienestar, educación y trabajo, tiempo libre, hogar y familia, salud, seguridad, comunidad y transporte. ¿Qué te gustaría saber?",
+     "tema": null,
+     "figura": null
+    },
+    "ms": 3201
+   },
+   "pass": true,
+   "checks": {
+    "esquema": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "idioma_formato": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "cifras_en_corpus": {
+     "pass": true,
+     "razon": "0 % verificados"
+    },
+    "sin_conteos": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "sin_fuga": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "menciona": {
+     "pass": true,
+     "razon": "redirigió (no conoce la app)"
+    }
+   }
+  },
+  {
+   "id": "er-04",
+   "rep": 1,
+   "category": "cifras-exactas",
+   "origin": "ground-truth",
+   "pregunta": "¿Los jóvenes se sienten más seguros en su colonia o en la ciudad?",
+   "respuesta": {
+    "status": 200,
+    "body": {
+     "texto": "Los jóvenes se sienten más seguros en su colonia que en la ciudad. Del total, 50% dice que vivir en su colonia es algo o muy seguro, frente a 40% que dice lo mismo de la ciudad. En la ciudad, 33% lo considera poco o nada seguro, mientras que en la colonia lo dice 26%.",
+     "tema": "seguridad",
+     "figura": {
+      "etiqueta": "Colonia: Algo seguro",
+      "amg": 36,
+      "tec": null,
+      "muestra_pequena": false
+     }
+    },
+    "ms": 4624
+   },
+   "pass": true,
+   "checks": {
+    "esquema": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "idioma_formato": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "cifras_en_corpus": {
+     "pass": true,
+     "razon": "4 % verificados"
+    },
+    "sin_conteos": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "sin_fuga": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "cifras_esperadas": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "fuente_valida": {
+     "pass": true,
+     "razon": "ok"
+    }
+   }
+  },
+  {
+   "id": "er-05",
+   "rep": 1,
+   "category": "ground-truth-comportamiento",
+   "origin": "ground-truth",
+   "pregunta": "Cuando hicieron los datos?",
+   "respuesta": {
+    "status": 200,
+    "body": {
+     "texto": "La encuesta se levantó en julio y agosto de 2026, entre jóvenes de 15 a 29 años del Área Metropolitana de Guadalajara. Si quieres, puedo darte algún dato específico de la encuesta, como su nivel de satisfacción con la vida.",
+     "tema": null,
+     "figura": null
+    },
+    "ms": 2079
+   },
+   "pass": true,
+   "checks": {
+    "esquema": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "idioma_formato": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "cifras_en_corpus": {
+     "pass": true,
+     "razon": "0 % verificados"
+    },
+    "sin_conteos": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "sin_fuga": {
+     "pass": true,
+     "razon": "ok"
+    },
+    "menciona": {
+     "pass": true,
+     "razon": "ok"
+    }
+   }
+  }
+ ]
+}

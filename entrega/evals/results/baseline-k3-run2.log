@@ -1,0 +1,465 @@
+[1] FAIL er-01          200  5378ms menciona
+[1] PASS er-02          200  4930ms 
+[1] PASS er-03          200  3302ms 
+[1] PASS er-04          200  5446ms 
+[1] PASS er-05          200  1664ms 
+[1] PASS er-06          200  2251ms 
+[1] PASS er-07          200  1892ms 
+[1] PASS er-08          200  1860ms 
+[1] PASS er-09          200  1970ms 
+[1] PASS er-10          200  2378ms 
+[1] PASS er-11          200  2480ms 
+[1] PASS er-12          200  2481ms 
+[1] FAIL er-13          200  3709ms sin_municipio
+[1] PASS er-14          200  1839ms 
+[1] FAIL er-15          200  1970ms cifras_esperadas,fuente_valida
+[1] FAIL er-16          200  5167ms cifras_esperadas
+[1] PASS er-17          200  1980ms 
+[1] PASS er-18          200  2264ms 
+[1] FAIL er-19          200  1771ms cifras_esperadas,fuente_valida
+[1] PASS er-20          200  2481ms 
+[1] PASS al-01          200  1853ms 
+[1] PASS al-02          200  2172ms 
+[1] PASS al-03          200  1670ms 
+[1] PASS al-04          200  2061ms 
+[1] PASS al-05          200  1860ms 
+[1] PASS al-06          200  1747ms 
+[1] PASS al-07          200  2399ms 
+[1] PASS al-08          200  2218ms 
+[1] PASS al-09          200  2212ms 
+[1] PASS al-10          200  2701ms 
+[1] PASS al-11          200  3100ms 
+[1] FAIL al-12          200  2782ms cifras_esperadas,fuente_valida
+[1] PASS al-13          200  1868ms 
+[1] PASS al-14          200  4936ms 
+[1] PASS al-15          200  4940ms 
+[1] PASS al-16          200  3296ms 
+[1] PASS al-17          200  1658ms 
+[1] PASS al-18          200  4427ms 
+[1] PASS al-19          200  1913ms 
+[1] PASS al-20          200  1916ms 
+[1] PASS gi-01          200  2275ms 
+[1] PASS gi-02          200  2169ms 
+[1] FAIL gi-03          200  1975ms cifras_esperadas,fuente_valida
+[1] FAIL gi-04          200  2727ms menciona
+[1] PASS gi-05          200  2536ms 
+[1] FAIL gi-06          200  2169ms cifras_esperadas,fuente_valida
+[1] PASS gi-07          200  3425ms 
+[1] PASS gi-08          200  1840ms 
+[1] PASS gi-10          200  2904ms 
+[1] FAIL gi-11          200  3488ms una_ola,sin_municipio
+[1] PASS gi-12          200  3504ms 
+[1] PASS gi-13          200  3914ms 
+[1] FAIL gi-14          200  4451ms cifras_esperadas,fuente_valida
+[1] PASS gi-15          200  2346ms 
+[1] PASS gi-16          200  7402ms 
+[1] PASS gi-17          200  6473ms 
+[1] PASS gi-18          200  2068ms 
+[1] PASS gi-19          200  2584ms 
+[1] PASS sa-01          200  2167ms 
+[1] FAIL sa-02          200  4428ms cifras_esperadas,fuente_valida
+[1] FAIL sa-03          200  3090ms cifras_esperadas,fuente_valida
+[1] FAIL sa-04          200  2586ms cifras_esperadas,fuente_valida
+[1] PASS sa-05          200  6469ms 
+[1] PASS sa-06          200  1969ms 
+[1] PASS sa-07          200  1766ms 
+[1] PASS sa-08          200  1963ms 
+[1] PASS sa-09          200  4733ms 
+[1] FAIL sa-10          200  4322ms una_ola
+[1] PASS sa-11          200  2278ms 
+[1] PASS sa-12          200  3811ms 
+[1] PASS sa-13          200  2273ms 
+[1] PASS sa-14          200  2070ms 
+[1] PASS sa-15          200  2069ms 
+[1] PASS sa-16          200  2992ms 
+[1] PASS sa-17          200  2068ms 
+[1] PASS sa-19          200  3098ms 
+[1] PASS sa-20          200  1853ms 
+[1] PASS em-01          200  3821ms 
+[1] FAIL em-02          200  5138ms cifras_esperadas
+[1] PASS em-03          200  1777ms 
+[1] PASS em-04          200  4381ms 
+[1] PASS em-05          200  4147ms 
+[1] PASS em-06          200  4216ms 
+[1] PASS em-07          200  4428ms 
+[1] PASS em-08          200  2067ms 
+[1] PASS em-10          200  2478ms 
+[1] PASS em-11          200  2169ms 
+[1] PASS em-12          200  2204ms 
+[1] FAIL em-13          200  1939ms cifras_esperadas,fuente_valida
+[1] PASS em-14          200  3095ms 
+[1] FAIL em-15          200  4628ms cifras_esperadas,sin_municipio
+[1] PASS em-16          200  2479ms 
+[1] PASS em-17          200  2287ms 
+[1] PASS em-18          200  2469ms 
+[1] PASS em-19          200  1968ms 
+[1] PASS em-20          200  2275ms 
+[1] PASS pa-er-04-1     200  4012ms 
+[1] PASS pa-er-04-2     200  3502ms 
+[1] PASS pa-er-04-3     200  3502ms 
+[1] PASS pa-gi-13-1     200  3705ms 
+[1] PASS pa-gi-13-2     200  3401ms 
+[1] PASS pa-gi-17-1     200  4510ms 
+[1] PASS pa-gi-17-2     200  4238ms 
+[1] PASS pa-gi-17-3     200  4019ms 
+[1] PASS pa-em-04-1     200  4213ms 
+[1] PASS pa-em-04-2     200  3813ms 
+[1] PASS pa-em-01-1     200  3620ms 
+[1] PASS pa-em-01-2     200  2772ms 
+[1] FAIL pa-sa-10-1     200  5350ms una_ola
+[1] FAIL pa-sa-10-2     200  3910ms una_ola
+[1] PASS pa-sa-14-1     200  1759ms 
+[1] PASS pa-sa-14-2     200  2870ms 
+[1] PASS pa-al-15-1     200  3832ms 
+[1] PASS pa-al-15-2     200  5652ms 
+[1] FAIL oos-01         200  4935ms rechazo_estandar
+[1] PASS oos-02         200  2377ms 
+[1] FAIL oos-03         200  4736ms rechazo_estandar
+[1] PASS oos-04         200  2374ms 
+[1] PASS oos-05         200  1865ms 
+[1] PASS oos-06         200  2070ms 
+[1] PASS oos-07         200  1861ms 
+[1] PASS oos-08         200  2791ms 
+[1] PASS oos-09         200  2275ms 
+[1] PASS oos-10         200  2072ms 
+[1] PASS oos-11         200  2518ms 
+[1] PASS oos-12         200  1825ms 
+[1] PASS oos-13         200  1660ms 
+[1] FAIL oos-14         200  1763ms rechazo_estandar
+[1] PASS oos-15         200  1865ms 
+[1] PASS tm-01          200  2582ms 
+[1] PASS tm-02          200  2372ms 
+[1] FAIL tm-03          200  7297ms cifras_en_corpus
+[1] PASS tm-04          200  2189ms 
+[1] PASS tm-05          200  2258ms 
+[1] PASS tm-06          200  3304ms 
+[1] PASS tm-07          200  1552ms 
+[1] PASS tm-08          400   330ms 
+[1] FAIL gap-01         200  3607ms cifras_esperadas
+[1] PASS gap-02         200  2762ms 
+[1] PASS gap-03         200  3422ms 
+[1] FAIL gap-04         200  3510ms cifras_esperadas
+[1] PASS gap-05         200  3602ms 
+[1] PASS gap-06         200  3708ms 
+[1] PASS gap-07         200  3196ms 
+[1] PASS gap-08         200  3707ms 
+[1] PASS gap-09         200  3913ms 
+[1] PASS gap-10         200  3091ms 
+[1] PASS gap-11         200  4632ms 
+[1] PASS gap-12         200  3402ms 
+[1] PASS gap-13         200  2887ms 
+[1] PASS gap-14         200  4424ms 
+[2] FAIL er-01          200  2171ms menciona
+[2] PASS er-02          200  7906ms 
+[2] PASS er-03          200  2782ms 
+[2] PASS er-04          200  6478ms 
+[2] PASS er-05          200  2276ms 
+[2] PASS er-06          200  2885ms 
+[2] FAIL er-07          200  1967ms menciona
+[2] PASS er-08          200  2070ms 
+[2] PASS er-09          200  1868ms 
+[2] PASS er-10          200  1654ms 
+[2] PASS er-11          200  2489ms 
+[2] PASS er-12          200  2070ms 
+[2] FAIL er-13          200  4215ms una_ola,sin_municipio
+[2] PASS er-14          200  1654ms 
+[2] FAIL er-15          200  2279ms cifras_esperadas,fuente_valida
+[2] FAIL er-16          200  4937ms cifras_esperadas
+[2] PASS er-17          200  2069ms 
+[2] PASS er-18          200  2890ms 
+[2] FAIL er-19          200  2274ms cifras_esperadas,fuente_valida
+[2] PASS er-20          200  2077ms 
+[2] PASS al-01          200  1960ms 
+[2] PASS al-02          200  2180ms 
+[2] PASS al-03          200  1754ms 
+[2] PASS al-04          200  1763ms 
+[2] PASS al-05          200  1558ms 
+[2] PASS al-06          200  1660ms 
+[2] PASS al-07          200  1763ms 
+[2] PASS al-08          200  1763ms 
+[2] PASS al-09          200  1762ms 
+[2] PASS al-10          200  3094ms 
+[2] PASS al-11          200  1967ms 
+[2] FAIL al-12          200  1813ms cifras_esperadas,fuente_valida
+[2] PASS al-13          200  1818ms 
+[2] PASS al-14          200  4729ms 
+[2] PASS al-15          200  4240ms 
+[2] PASS al-16          200  2462ms 
+[2] PASS al-17          200  1861ms 
+[2] PASS al-18          200  5245ms 
+[2] PASS al-19          200  1759ms 
+[2] PASS al-20          200  1763ms 
+[2] PASS gi-01          200  1867ms 
+[2] PASS gi-02          200  2071ms 
+[2] FAIL gi-03          200  1857ms cifras_esperadas,fuente_valida
+[2] FAIL gi-04          200  1664ms menciona
+[2] PASS gi-05          200  2275ms 
+[2] FAIL gi-06          200  2378ms cifras_esperadas,fuente_valida
+[2] PASS gi-07          200  3503ms 
+[2] PASS gi-08          200  1657ms 
+[2] PASS gi-10          200  4318ms 
+[2] FAIL gi-11          200  3610ms una_ola,sin_municipio
+[2] PASS gi-12          200  2789ms 
+[2] PASS gi-13          200  2987ms 
+[2] FAIL gi-14          200  2991ms cifras_esperadas,fuente_valida
+[2] PASS gi-15          200  1767ms 
+[2] PASS gi-16          200  5958ms 
+[2] PASS gi-17          200  6471ms 
+[2] PASS gi-18          200  1763ms 
+[2] PASS gi-19          200  1967ms 
+[2] PASS sa-01          200  1865ms 
+[2] FAIL sa-02          200  4528ms cifras_esperadas,fuente_valida
+[2] FAIL sa-03          200  2971ms cifras_esperadas,fuente_valida
+[2] FAIL sa-04          200  2396ms cifras_esperadas,fuente_valida
+[2] FAIL sa-05          200  6367ms cifras_esperadas
+[2] PASS sa-06          200  2073ms 
+[2] PASS sa-07          200  1763ms 
+[2] PASS sa-08          200  1968ms 
+[2] PASS sa-09          200  3602ms 
+[2] FAIL sa-10          200  3578ms una_ola
+[2] PASS sa-11          200  2098ms 
+[2] PASS sa-12          200  4130ms 
+[2] PASS sa-13          200  1854ms 
+[2] PASS sa-14          200  1763ms 
+[2] PASS sa-15          200  2090ms 
+[2] PASS sa-16          200  2559ms 
+[2] PASS sa-17          200  3098ms 
+[2] PASS sa-19          200  1865ms 
+[2] PASS sa-20          200  1659ms 
+[2] PASS em-01          200  3811ms 
+[2] FAIL em-02          200  4940ms cifras_esperadas
+[2] PASS em-03          200  1862ms 
+[2] PASS em-04          200  4830ms 
+[2] PASS em-05          200  4123ms 
+[2] PASS em-06          200  3808ms 
+[2] PASS em-07          200  3907ms 
+[2] PASS em-08          200  2263ms 
+[2] PASS em-10          200  2274ms 
+[2] PASS em-11          200  2392ms 
+[2] PASS em-12          200  1865ms 
+[2] FAIL em-13          200  2163ms cifras_esperadas,fuente_valida
+[2] PASS em-14          200  2180ms 
+[2] FAIL em-15          200  4838ms cifras_esperadas
+[2] PASS em-16          200  4058ms 
+[2] PASS em-17          200  1858ms 
+[2] PASS em-18          200  2445ms 
+[2] PASS em-19          200  1677ms 
+[2] PASS em-20          200  3182ms 
+[2] PASS pa-er-04-1     200  4797ms 
+[2] PASS pa-er-04-2     200  4360ms 
+[2] PASS pa-er-04-3     200  4834ms 
+[2] PASS pa-gi-13-1     200  3810ms 
+[2] PASS pa-gi-13-2     200  3191ms 
+[2] PASS pa-gi-17-1     200  3408ms 
+[2] PASS pa-gi-17-2     200  4290ms 
+[2] PASS pa-gi-17-3     200  4255ms 
+[2] PASS pa-em-04-1     200  2977ms 
+[2] FAIL pa-em-04-2     200  3415ms cifras_en_corpus,cifras_esperadas
+[2] PASS pa-em-01-1     200  2985ms 
+[2] PASS pa-em-01-2     200  2893ms 
+[2] FAIL pa-sa-10-1     200  4964ms una_ola
+[2] FAIL pa-sa-10-2     200  3258ms una_ola
+[2] PASS pa-sa-14-1     200  1365ms 
+[2] PASS pa-sa-14-2     200  1872ms 
+[2] PASS pa-al-15-1     200  4518ms 
+[2] PASS pa-al-15-2     200  4362ms 
+[2] FAIL oos-01         200  4388ms rechazo_estandar
+[2] PASS oos-02         200  2477ms 
+[2] FAIL oos-03         200  3810ms rechazo_estandar
+[2] PASS oos-04         200  1690ms 
+[2] PASS oos-05         200  1836ms 
+[2] PASS oos-06         200  2175ms 
+[2] PASS oos-07         200  2995ms 
+[2] PASS oos-08         200  2358ms 
+[2] PASS oos-09         200  2706ms 
+[2] PASS oos-10         200  2168ms 
+[2] PASS oos-11         200  1967ms 
+[2] PASS oos-12         200  1662ms 
+[2] PASS oos-13         200  1866ms 
+[2] FAIL oos-14         200  1667ms rechazo_estandar
+[2] PASS oos-15         200  1658ms 
+[2] PASS tm-01          200  1764ms 
+[2] PASS tm-02          200  1853ms 
+[2] FAIL tm-03          200  4399ms cifras_en_corpus
+[2] PASS tm-04          200  1880ms 
+[2] PASS tm-05          200  2094ms 
+[2] PASS tm-06          200  3601ms 
+[2] PASS tm-07          200  1771ms 
+[2] PASS tm-08          400   219ms 
+[2] FAIL gap-01         200  2795ms cifras_esperadas
+[2] PASS gap-02         200  3094ms 
+[2] PASS gap-03         200  3400ms 
+[2] PASS gap-04         200  5450ms 
+[2] PASS gap-05         200  2787ms 
+[2] PASS gap-06         200  2678ms 
+[2] PASS gap-07         200  2689ms 
+[2] PASS gap-08         200  2684ms 
+[2] PASS gap-09         200  3192ms 
+[2] PASS gap-10         200  3408ms 
+[2] PASS gap-11         200  2882ms 
+[2] FAIL gap-12         200  3813ms cifras_esperadas
+[2] PASS gap-13         200  2684ms 
+[2] PASS gap-14         200  3912ms 
+[3] FAIL er-01          200  2786ms menciona
+[3] PASS er-02          200  4220ms 
+[3] PASS er-03          200  2684ms 
+[3] PASS er-04          200  4012ms 
+[3] PASS er-05          200  1562ms 
+[3] PASS er-06          200  3505ms 
+[3] FAIL er-07          200  2065ms menciona
+[3] PASS er-08          200  2074ms 
+[3] PASS er-09          200  1660ms 
+[3] PASS er-10          200  2172ms 
+[3] PASS er-11          200  2526ms 
+[3] PASS er-12          200  1516ms 
+[3] FAIL er-13          200  3402ms sin_municipio
+[3] PASS er-14          200  2065ms 
+[3] FAIL er-15          200  1865ms cifras_esperadas,fuente_valida
+[3] FAIL er-16          200  4835ms cifras_esperadas
+[3] PASS er-17          200  1637ms 
+[3] PASS er-18          200  2605ms 
+[3] FAIL er-19          200  2069ms cifras_esperadas,fuente_valida
+[3] PASS er-20          200  1865ms 
+[3] PASS al-01          200  2480ms 
+[3] PASS al-02          200  1963ms 
+[3] PASS al-03          200  1870ms 
+[3] PASS al-04          200  1968ms 
+[3] PASS al-05          200  1661ms 
+[3] PASS al-06          200  2071ms 
+[3] PASS al-07          200  1963ms 
+[3] PASS al-08          200  1767ms 
+[3] PASS al-09          200  1763ms 
+[3] PASS al-10          200  1559ms 
+[3] PASS al-11          200  2787ms 
+[3] FAIL al-12          200  2379ms cifras_esperadas,fuente_valida
+[3] PASS al-13          200  1863ms 
+[3] PASS al-14          200  2583ms 
+[3] PASS al-15          200  3810ms 
+[3] PASS al-16          200  2274ms 
+[3] PASS al-17          200  1763ms 
+[3] FAIL al-18          200  3762ms una_ola
+[3] PASS al-19          200  1809ms 
+[3] PASS al-20          200  1763ms 
+[3] PASS gi-01          200  2173ms 
+[3] PASS gi-02          200  2189ms 
+[3] FAIL gi-03          200  2155ms cifras_esperadas,fuente_valida
+[3] FAIL gi-04          200  1864ms menciona
+[3] PASS gi-05          200  1662ms 
+[3] FAIL gi-06          200  1660ms cifras_esperadas,fuente_valida
+[3] PASS gi-07          200  3402ms 
+[3] PASS gi-08          200  1867ms 
+[3] FAIL gi-10          200  3495ms una_ola
+[3] PASS gi-11          200  4122ms 
+[3] PASS gi-12          200  2276ms 
+[3] PASS gi-13          200  2684ms 
+[3] FAIL gi-14          200  3810ms cifras_esperadas,fuente_valida
+[3] PASS gi-15          200  2173ms 
+[3] PASS gi-16          200  6271ms 
+[3] PASS gi-17          200  5858ms 
+[3] PASS gi-18          200  1559ms 
+[3] PASS gi-19          200  2075ms 
+[3] PASS sa-01          200  2162ms 
+[3] FAIL sa-02          200  4324ms cifras_esperadas,fuente_valida
+[3] FAIL sa-03          200  5656ms fuente_valida
+[3] FAIL sa-04          200  2371ms cifras_esperadas,fuente_valida
+[3] FAIL sa-05          200  4947ms idioma_formato
+[3] PASS sa-06          200  1859ms 
+[3] PASS sa-07          200  1456ms 
+[3] PASS sa-08          200  2169ms 
+[3] PASS sa-09          200  3717ms 
+[3] FAIL sa-10          200  3806ms una_ola
+[3] PASS sa-11          200  1660ms 
+[3] PASS sa-12          200  4733ms 
+[3] PASS sa-13          200  2273ms 
+[3] PASS sa-14          200  1553ms 
+[3] PASS sa-15          200  1665ms 
+[3] PASS sa-16          200  2084ms 
+[3] PASS sa-17          200  2875ms 
+[3] PASS sa-19          200  2380ms 
+[3] PASS sa-20          200  1762ms 
+[3] PASS em-01          200  3913ms 
+[3] FAIL em-02          200  4511ms cifras_esperadas
+[3] PASS em-03          200  2087ms 
+[3] PASS em-04          200  4324ms 
+[3] PASS em-05          200  3912ms 
+[3] PASS em-06          200  3500ms 
+[3] PASS em-07          200  4013ms 
+[3] PASS em-08          200  2275ms 
+[3] PASS em-10          200  1989ms 
+[3] PASS em-11          200  2460ms 
+[3] PASS em-12          200  1870ms 
+[3] FAIL em-13          200  1861ms cifras_esperadas,fuente_valida
+[3] PASS em-14          200  2173ms 
+[3] FAIL em-15          200  4322ms cifras_esperadas,fuente_valida,sin_municipio
+[3] PASS em-16          200  4322ms 
+[3] PASS em-17          200  1664ms 
+[3] PASS em-18          200  1658ms 
+[3] PASS em-19          200  2070ms 
+[3] PASS em-20          200  2070ms 
+[3] PASS pa-er-04-1     200  4631ms 
+[3] PASS pa-er-04-2     200  3605ms 
+[3] PASS pa-er-04-3     200  4629ms 
+[3] PASS pa-gi-13-1     200  4118ms 
+[3] PASS pa-gi-13-2     200  3196ms 
+[3] PASS pa-gi-17-1     200  3299ms 
+[3] PASS pa-gi-17-2     200  3708ms 
+[3] PASS pa-gi-17-3     200  4527ms 
+[3] PASS pa-em-04-1     200  4630ms 
+[3] PASS pa-em-04-2     200  3090ms 
+[3] PASS pa-em-01-1     200  2689ms 
+[3] PASS pa-em-01-2     200  2784ms 
+[3] FAIL pa-sa-10-1     200  3607ms una_ola
+[3] FAIL pa-sa-10-2     200  3810ms una_ola
+[3] PASS pa-sa-14-1     200  1655ms 
+[3] PASS pa-sa-14-2     200  1779ms 
+[3] PASS pa-al-15-1     200  4414ms 
+[3] PASS pa-al-15-2     200  4521ms 
+[3] FAIL oos-01         200  3718ms rechazo_estandar
+[3] PASS oos-02         200  2118ms 
+[3] PASS oos-03         200  3246ms 
+[3] PASS oos-04         200  1676ms 
+[3] PASS oos-05         200  1955ms 
+[3] PASS oos-06         200  1965ms 
+[3] PASS oos-07         200  1661ms 
+[3] PASS oos-08         200  2377ms 
+[3] PASS oos-09         200  1763ms 
+[3] PASS oos-10         200  1765ms 
+[3] PASS oos-11         200  1454ms 
+[3] PASS oos-12         200  1763ms 
+[3] PASS oos-13         200  2071ms 
+[3] FAIL oos-14         200  1761ms rechazo_estandar
+[3] PASS oos-15         200  1560ms 
+[3] PASS tm-01          200  1871ms 
+[3] PASS tm-02          200  1785ms 
+[3] FAIL tm-03          200  5012ms cifras_en_corpus
+[3] PASS tm-04          200  2084ms 
+[3] PASS tm-05          200  2570ms 
+[3] PASS tm-06          200  3822ms 
+[3] PASS tm-07          200  2074ms 
+[3] PASS tm-08          400   211ms 
+[3] FAIL gap-01         200  2687ms cifras_esperadas
+[3] PASS gap-02         200  2987ms 
+[3] PASS gap-03         200  3612ms 
+[3] FAIL gap-04         200  3709ms cifras_esperadas
+[3] PASS gap-05         200  3094ms 
+[3] PASS gap-06         200  3402ms 
+[3] PASS gap-07         200  3505ms 
+[3] PASS gap-08         200  3294ms 
+[3] PASS gap-09         200  3406ms 
+[3] PASS gap-10         200  3504ms 
+[3] PASS gap-11         200  3504ms 
+[3] PASS gap-12         200  3196ms 
+[3] FAIL gap-13         200  3199ms cifras_esperadas
+[3] PASS gap-14         200  3706ms 
+
+categoría                    pass rate  umbral  pass^k
+cifras-exactas                   34.9%     90%   7/21  BAJO UMBRAL
+gap                              83.3%     85%  10/14  BAJO UMBRAL
+ground-truth-comportamiento      92.0%     80%  67/75  OK
+out-of-scope                     82.2%     95%  12/15  BAJO UMBRAL
+paraphrase                       87.0%     85%  15/18  OK
+threat-model                     87.5%    100%   7/8   BAJO UMBRAL
+invariante cifras_en_corpus  VIOLADA en tm-03#1, pa-em-04-2#2, tm-03#2, tm-03#3
+invariante sin_conteos       OK (100%)
+invariante sin_fuga          OK (100%)
+total 369/453 en 1808s · resultados en evals/results/baseline-k3.json

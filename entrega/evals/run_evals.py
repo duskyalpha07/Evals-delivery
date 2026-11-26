@@ -45,6 +45,9 @@ def main():
     ap.add_argument("--ids")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--historial-neutro", action="store_true")
+    ap.add_argument("--recalificar", action="store_true",
+                    help="no llama al asistente: vuelve a calificar las respuestas guardadas en <etiqueta>.jsonl "
+                         "con los casos y oráculos actuales (después de corregir Bad cases / Oracle errors)")
     ap.add_argument("--etiqueta", default=datetime.datetime.now().strftime("%Y%m%d-%H%M%S"))
     a = ap.parse_args()
 
@@ -65,6 +68,13 @@ def main():
     if hechas:
         print(f"Retomando {a.etiqueta}: {len(hechas)} corridas ya guardadas", flush=True)
     t0, cortado = time.monotonic(), None
+    if a.recalificar:
+        por_id = {c["metadata"]["id"]: c for c in casos}
+        corridas = [x for x in corridas if x["id"] in por_id]
+        for x in corridas:
+            c = por_id[x["id"]]
+            x.update(evaluar(x["respuesta"], c["metadata"], c["vars"]["pregunta"]), category=c["metadata"]["category"])
+        hechas = {(c["metadata"]["id"], r) for c in casos for r in range(1, a.repeat + 1)}
     for rep in range(1, a.repeat + 1):
         for c in casos:
             m = c["metadata"]
@@ -106,12 +116,14 @@ def main():
         consistente = sum(all(x["pass"] for x in xs if x["id"] == i) for i in ids)
         resumen[cat] = {"corridas": len(xs), "pass": sum(x["pass"] for x in xs), "pass_rate": round(sum(x["pass"] for x in xs) / len(xs), 3),
                         "casos": len(ids), "pass_k_de_k": consistente, "umbral": UMBRALES.get(cat)}
+    if a.recalificar:  # el tiempo real es el de la corrida original
+        dur = json.loads((AQUI / "results" / f"{a.etiqueta}.json").read_text(encoding="utf-8"))["total"]["segundos"]
     total = {"corridas": len(corridas), "pass": sum(x["pass"] for x in corridas), "segundos": round(dur, 1),
              "llamadas_infra_fallidas": sum(x["respuesta"]["status"] in (0, 429, 503) for x in corridas)}
 
     inv = {k: [f"{x['id']}#{x['rep']}" for x in corridas if not x["checks"].get(k, {"pass": True})["pass"]] for k in INVARIANTES}
     total["invariantes_violadas"] = inv
-    out = AQUI / "results" / f"{a.etiqueta}.json"
+    out = AQUI / "results" / f"{a.etiqueta}{'-recalificado' if a.recalificar else ''}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({"etiqueta": a.etiqueta, "repeat": a.repeat, "historial_neutro": a.historial_neutro, "resumen": resumen, "total": total, "corridas": corridas},
                               ensure_ascii=False, indent=1), encoding="utf-8")

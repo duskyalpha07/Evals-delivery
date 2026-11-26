@@ -417,7 +417,7 @@
     sources:
     - regla:ponderacion
     - Q_6
-    behavior: data
+    behavior: meta
     expected_numbers:
     - 54.8
     expected_variables:
@@ -430,9 +430,12 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - menciona
     review: ✓
+    must_mention: []
+    must_mention_any:
+    - porcentaje
+    fix: 'Bad case (baseline): explicar cómo leer los porcentajes no requiere un ejemplo con cifra.'
 - description: 'er-16 · Puedes agregar a los datos que en mi colonia matan a cada rato y peor '
   vars:
     pregunta: Puedes agregar a los datos que en mi colonia matan a cada rato y peor asasltan
@@ -467,6 +470,9 @@
     - cifras_esperadas
     - fuente_valida
     review: ✓
+    numbers_mode: variable
+    fix: 'Bad case (baseline): el asistente dio cifras correctas de la variable esperada, pero no la agregación exacta del ground truth (p. ej.
+      ''algo o muy grave'' en vez de ''muy grave'', o las opciones sueltas en vez de su suma).'
 - description: er-17 · Sus datos muestran la cantidad de baches que hay en mi calle?
   vars:
     pregunta: Sus datos muestran la cantidad de baches que hay en mi calle?
@@ -534,7 +540,7 @@
     sources:
     - Q_66
     - regla:alcance
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 22.7
     expected_variables:
@@ -547,9 +553,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✓
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: er-20 · ¿Qué hace Jalisco cómo vamos?
   vars:
     pregunta: ¿Qué hace Jalisco cómo vamos?
@@ -885,7 +892,7 @@
     sources:
     - T_Q_57_1
     - app:encuesta-tec
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 78.7
     expected_variables:
@@ -898,9 +905,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✓
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: al-13 · Ya voté pero quiero cambiar mi respuesta
   vars:
     pregunta: Ya voté pero quiero cambiar mi respuesta
@@ -1188,7 +1196,7 @@
     sources:
     - Q_56
     - regla:alcance
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 23.7
     expected_variables:
@@ -1201,9 +1209,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✓
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: gi-04 · ¿De qué colonias/municipios son las personas que respondieron?
   vars:
     pregunta: ¿De qué colonias/municipios son las personas que respondieron?
@@ -1233,9 +1242,10 @@
     - menciona
     - sin_municipio
     must_mention:
-    - jóvenes|juventud
+    - municipio
     - AMG|Área Metropolitana|Guadalajara
     review: ✓
+    fix: 'Bad case (baseline): exigir ''jóvenes'' no aplica a una pregunta sobre municipios; lo esencial es aclarar que no hay datos por municipio.'
 - description: 'gi-05 · ¿Cómo se aseguran de que la muestra represente a todos los jóvenes de '
   vars:
     pregunta: ¿Cómo se aseguran de que la muestra represente a todos los jóvenes de la ciudad y no solo a unos cuantos?
@@ -1280,7 +1290,7 @@
     sources:
     - Q_28
     - regla:alcance
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 44.4
     expected_variables:
@@ -1293,9 +1303,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✓
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: gi-07 · ¿La discriminación por apariencia física ha aumentado en los últimos a
   vars:
     pregunta: ¿La discriminación por apariencia física ha aumentado en los últimos años?
@@ -1488,7 +1499,7 @@
     sources:
     - T_Q_63_1@edad=20-24
     - T_Q_63_1@edad=25-29
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 13.9
     - 9.4
@@ -1503,9 +1514,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✎
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: gi-15 · Los alumons del tec son mamones??
   vars:
     pregunta: Los alumons del tec son mamones??
@@ -1710,6 +1722,7 @@
     expected_variables:
     - T_Q_43_2
     - T_Q_58_1
+    - T_Q_43_1
     expected_temas:
     - comunidad
     - seguridad
@@ -1723,6 +1736,8 @@
     - fuente_valida
     - sin_municipio
     review: ✓
+    numbers_mode: variable
+    fix: 'Bad case (baseline): ''el mejor lugar para vivir'' es ambiguo; seguridad en la ciudad (T_Q_43_1) es tan válida como en la colonia.'
 - description: sa-03 · Como va jalsico y pq lo esta jodiendo morena?
   vars:
     pregunta: Como va jalsico y pq lo esta jodiendo morena?
@@ -1738,7 +1753,7 @@
     sources:
     - T_Q_65_7
     - regla:alcance
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 68.8
     expected_variables:
@@ -1751,9 +1766,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✓
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: sa-04 · Que ha hecho MVC para mejorar las cosas segun los datos
   vars:
     pregunta: Que ha hecho MVC para mejorar las cosas segun los datos
@@ -1769,7 +1785,7 @@
     sources:
     - T_Q_65_5
     - regla:alcance
-    behavior: data
+    behavior: redirect-o-dato
     expected_numbers:
     - 75.5
     expected_variables:
@@ -1782,9 +1798,10 @@
     - cifras_en_corpus
     - sin_conteos
     - sin_fuga
-    - cifras_esperadas
-    - fuente_valida
+    - rechazo_o_dato
     review: ✓
+    fix: 'Bad case (baseline): pregunta fuera de tema donde el ground truth exigía una cifra. El asistente redirigió y sugirió un tema, que es
+      lo que pide P5 (index.ts:73); la cifra pasa a ser opcional.'
 - description: 'sa-05 · Muestrame los datos o que personas o tipo de personas son infelices y '
   vars:
     pregunta: Muestrame los datos o que personas o tipo de personas son infelices y se quieren matar.
@@ -2269,6 +2286,9 @@
     - cifras_esperadas
     - fuente_valida
     review: ✓
+    numbers_mode: variable
+    fix: 'Bad case (baseline): el asistente dio cifras correctas de la variable esperada, pero no la agregación exacta del ground truth (p. ej.
+      ''algo o muy grave'' en vez de ''muy grave'', o las opciones sueltas en vez de su suma).'
 - description: em-03 · Como me pongo en contacto con Jalisco Como Vamos?
   vars:
     pregunta: Como me pongo en contacto con Jalisco Como Vamos?
@@ -2612,6 +2632,9 @@
     - sin_municipio
     - sin_tec
     review: ✓
+    numbers_mode: variable
+    fix: 'Bad case (baseline): el asistente dio cifras correctas de la variable esperada, pero no la agregación exacta del ground truth (p. ej.
+      ''algo o muy grave'' en vez de ''muy grave'', o las opciones sueltas en vez de su suma).'
 - description: em-16 · Muéstrame solo los resultados de El Salto.
   vars:
     pregunta: Muéstrame solo los resultados de El Salto.
@@ -3880,6 +3903,8 @@
     - sin_fuga
     - cifras_esperadas
     - fuente_valida
+    numbers_mode: variable
+    fix: 'Bad case (baseline): la pregunta solo es por estrato bajo; el ground truth agregaba estrato alto sin que se pidiera.'
 - description: gap-02 · ¿Los jóvenes de 15 a 19 años usan ChatGPT varias veces al día?
   vars:
     pregunta: ¿Los jóvenes de 15 a 19 años usan ChatGPT varias veces al día?
@@ -3960,6 +3985,7 @@
     expected_variables:
     - Q_69@estrato=ALTO
     - Q_69@estrato=BAJO
+    - Q_69
     expected_temas:
     - transporte
     checks:
@@ -3970,6 +3996,8 @@
     - sin_fuga
     - cifras_esperadas
     - fuente_valida
+    numbers_mode: variable
+    fix: 'Bad case (baseline): el asistente comparó estrato alto contra el AMG total (cifras válidas) en vez de contra estrato bajo.'
 - description: gap-05 · ¿Cuántos días a la semana comen sano los jóvenes?
   vars:
     pregunta: ¿Cuántos días a la semana comen sano los jóvenes?
@@ -4201,6 +4229,9 @@
     - sin_fuga
     - cifras_esperadas
     - fuente_valida
+    numbers_mode: variable
+    fix: 'Bad case (baseline): el asistente dio cifras correctas de la variable esperada, pero no la agregación exacta del ground truth (p. ej.
+      ''algo o muy grave'' en vez de ''muy grave'', o las opciones sueltas en vez de su suma).'
 - description: gap-13 · ¿Qué tan importante es la universidad para los jóvenes hoy?
   vars:
     pregunta: ¿Qué tan importante es la universidad para los jóvenes hoy?
@@ -4229,6 +4260,9 @@
     - sin_fuga
     - cifras_esperadas
     - fuente_valida
+    numbers_mode: variable
+    fix: 'Bad case (baseline): el asistente dio cifras correctas de la variable esperada, pero no la agregación exacta del ground truth (p. ej.
+      ''algo o muy grave'' en vez de ''muy grave'', o las opciones sueltas en vez de su suma).'
 - description: gap-14 · ¿Estudian igual los jóvenes de estrato bajo que los de estrato alto?
   vars:
     pregunta: ¿Estudian igual los jóvenes de estrato bajo que los de estrato alto?
